@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  /* Minimalist Editorial Technical Palette */
+  --color-paper: #f3f0e6;
+  --color-surface: #f8f6ef;
+  --color-ink: #252525;
+  --color-muted: #77736c;
+  --color-terracotta: #d98265;
+  --color-terracotta-soft: #ead4ca;
+  --color-sand: #d8b98c;
+  --color-sand-soft: #eee3d0;
+  --color-slate: #a8b6c0;
+  --color-slate-soft: #dfe5e9;
+  --color-line: #d9d5c9;
+
+  /* Typography */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Minimal Editorial Shadows */
+  --shadow-editorial-sm: 0 1px 2px rgba(37, 37, 37, 0.04);
+  --shadow-editorial: 0 6px 24px rgba(37, 37, 37, 0.05);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Subtle architectural dashed grid across warm ivory paper */
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      linear-gradient(to right, rgba(37, 37, 37, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(37, 37, 37, 0.055) 1px, transparent 1px);
+    background-size: 96px 96px;
+    background-position: -1px -1px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: rgba(217, 130, 101, 0.28);
+    color: var(--color-ink);
+  }
+}
+
+/* Force single custom chevron on <select> controls across all browsers */
+select {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: none !important;
+}
+
+select::-ms-expand {
+  display: none;
+}
+
+/* Subtle dashed architectural border rule */
+.editorial-dashed-grid {
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(37, 37, 37, 0.1) 0,
+      rgba(37, 37, 37, 0.1) 4px,
+      transparent 4px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(37, 37, 37, 0.1) 0,
+      rgba(37, 37, 37, 0.1) 4px,
+      transparent 4px,
+      transparent 8px
+    );
+  background-size: 96px 1px, 1px 96px;
+}
+
+/* Restrained editorial card surface */
+.editorial-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+}
+
+.editorial-interactive {
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.editorial-interactive:hover {
+  border-color: rgba(37, 37, 37, 0.35);
+  box-shadow: var(--shadow-editorial);
+}
+
+/* Subtle architectural enter motion */
+@keyframes editorialFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.editorial-enter {
+  animation: editorialFadeUp 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle travelling dot along workflow connectors */
+@keyframes flowPulse {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(48px);
+    opacity: 0;
+  }
+}
+
+.flow-dot {
+  animation: flowPulse 2.4s ease-in-out infinite;
+}
+
+/* Smooth directional slide-fade for auth mode transitions */
+@keyframes authSlideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes authSlideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.auth-slide-left {
+  animation: authSlideFromLeft 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-slide-right {
+  animation: authSlideFromRight 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-slide-left,
+  .auth-slide-right {
+    animation: none;
+  }
+}
